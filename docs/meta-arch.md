@@ -1,32 +1,4 @@
-## 專案目標
-建立一個能在本地運行的 LLM 系統，自動抓取資安相關新聞或技術文章，
-透過 AI 進行摘要、關鍵字萃取與情感分析，最後自動生成標準化的簡報。
-
-## usercase(功能需求)
-### FR-1資料攝取
--系統可定期抓取最新ithome資安文章
--每天文章應包含 標題、來源、日期與內文
-
-### FR-2 LLM59 摘要與關鍵字提取
-- 使用本地 LLM (e.g. Ollama, Mistral, Phi-3) 對文章進行摘要。
-- 輸出文章摘要（300~500字）與 3-5 個關鍵字。
-- 支援自定義 prompt 與多語輸出。
-
-### FR-3 文章分析
-- 分析文章傾向（正面 / 負面 / 中性）。
-
-### FR-4 PPT 自動生成
-- 根據user提供的模板（ppt_template.pptx）自動套用標題、摘要與關鍵字。
-- 每篇文章對應一頁投影片
-- 可選擇梯次輸出成單一報告
-
-### R-5 本地執行與安全性
-- 所有資料與模型皆於本地端執行。
-- 不連接外部雲端 API，保護資料隱私。
-
-# ✅ 成功條件
-- 可穩定抓取文章並自動生成 PPT。
-- 所有生成內容均可追溯來源（保留原文連結）。
+# meta architecture
 
 ## 🔄 資料流程
 1. Fetcher 抓取 ithome 資安文章 (RSS or HTML)
@@ -44,10 +16,11 @@
      "sentiment": "neutral",
      "source_url": "https://ithome.com.tw/news/..."
    }
+   ```
 
+## Repo 結構設計
 
-一、Repo 結構設計
-
+```
 auto-cyber-slides/
 ├── README.md
 ├── requirements.txt
@@ -91,8 +64,9 @@ auto-cyber-slides/
 │   └── conftest.py
 │
 └── docs/
-    ├── FRs.md
-    └── architecture.md
-
+    ├── user-cases.md
+    ├── user-story.md
+    └── meta-arch.md
+```
 
 
