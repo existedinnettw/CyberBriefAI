@@ -1,11 +1,15 @@
 [project]
-    authors         = [{ name = "victorhsia-hty", email = "example@example.com" }]
-    dependencies    = []
-    description     = "Add your description here"
-    name            = "cyberbriefai"
-    readme          = "README.md"
+    authors = [{ name = "victorhsia-hty", email = "example@example.com" }]
+    dependencies = [
+        "beautifulsoup4>=4.14.2",
+        "python-pptx>=1.0.2",
+        "python-pptx-templater>=1.1.15",
+    ]
+    description = "Add your description here"
+    name = "cyberbriefai"
+    readme = "README.md"
     requires-python = ">=3.13"
-    version         = "0.1.0"
+    version = "0.1.0"
 
     [project.scripts]
         cyberbriefai = "cyberbriefai:main"
@@ -13,3 +17,6 @@
 [build-system]
     build-backend = "uv_build"
     requires      = ["uv_build>=0.8.12,<0.9.0"]
+
+[dependency-groups]
+    dev = ["pytest>=9.0.1", "ruff>=0.14.5"]

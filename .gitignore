@@ -214,3 +214,4 @@ department_report.md
 gen_*
 
 .vscode/diff/vulsResult.txt
+tests/**/*.pptx
